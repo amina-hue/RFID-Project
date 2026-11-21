@@ -1,0 +1,321 @@
+/* ================= Page ================= */
+.overview h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.overview p,
+.recent p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.overview__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.overview__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 28px 0 14px;
+}
+
+.overview__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.overview__rooms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ================= StatCard ================= */
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.stat__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.stat__icon--blue   { background: var(--accent-soft);          color: var(--accent, #428bff); }
+.stat__icon--red    { background: rgba(242, 87, 107, 0.14);    color: var(--danger, #f2576b); }
+.stat__icon--green  { background: var(--green-soft, #37d49b1a); color: var(--ok, #37d49b); }
+.stat__icon--orange { background: rgba(245, 165, 36, 0.14);    color: #f5a524; }
+
+.stat__label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.stat__value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.stat__note {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.stat__note--ok {
+  color: var(--ok, #37d49b);
+}
+
+/* ================= RoomCard ================= */
+.room {
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.room--off {
+  opacity: 0.55;
+}
+
+.room__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.room__icon--green  { background: var(--green-soft, #37d49b1a); color: var(--ok, #37d49b); }
+.room__icon--orange { background: rgba(245, 165, 36, 0.14);     color: #f5a524; }
+.room__icon--blue   { background: var(--accent-soft);           color: var(--accent, #428bff); }
+.room__icon--grey   { background: var(--border);                color: var(--muted); }
+
+.room__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.room__tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.room__tag--ok  { color: var(--ok, #37d49b); }
+.room__tag--ko  { color: var(--danger, #f2576b); }
+.room__tag--off { color: var(--danger, #f2576b); opacity: 0.7; }
+
+.room__name {
+  margin: 18px 0 14px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.room__people {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.room__people span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.room__bar {
+  height: 4px;
+  margin: 10px 0 14px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.room__fill {
+  height: 100%;
+  background: var(--accent, #428bff);
+  border-radius: 4px;
+}
+
+.room__last {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ================= Derniers accès ================= */
+.recent {
+  margin-top: 22px;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.recent__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.recent__head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.recent__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok, #37d49b);
+  box-shadow: 0 0 0 4px var(--green-soft, #37d49b1a);
+}
+
+.recent__list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.recent__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.recent__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.recent__avatar--blue   { background: var(--av-blue-bg, #173760);   color: var(--blue-light, #69a7ff); }
+.recent__avatar--purple { background: var(--av-purple-bg, #302858); color: var(--purple-light, #ac89ff); }
+.recent__avatar--green  { background: var(--av-green-bg, #123e3c);  color: var(--green-light, #48d7a1); }
+.recent__avatar--red    { background: var(--av-red-bg, #412536);    color: var(--red-light, #ff7891); }
+
+.recent__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent__name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.recent__sub {
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.recent__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.recent__result {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.recent__result::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.recent__result--autorise { color: var(--ok, #37d49b); }
+.recent__result--refuse   { color: var(--danger, #f2576b); }
+
+.recent__time {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ================= Petits écrans ================= */
+@media (max-width: 1100px) {
+  .overview__stats { grid-template-columns: repeat(2, 1fr); }
+  .overview__rooms { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .overview__stats,
+  .overview__rooms { grid-template-columns: 1fr; }
+}

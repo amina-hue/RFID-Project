@@ -1,0 +1,260 @@
+/* .journal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.journal__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.journal__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 340px;
+  padding: 0 14px;
+  height: 40px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+.journal__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.journal__select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.journal__select select {
+  appearance: none;
+  height: 40px;
+  padding: 0 34px 0 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.journal__select svg {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+}
+
+.journal__live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red-light);
+}
+
+.journal__live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+
+
+/* tableau  
+.journal__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.journal__table th {
+  padding: 12px 16px;
+  background: var(--thead);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journal__table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+  vertical-align: middle;
+}
+
+.journal__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.journal__time {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.journal__room {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.journal__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.journal__name {
+  font-weight: 700;
+  color: var(--text);
+} */
+
+
+
+
+.journal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.journal__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.journal__table th {
+  padding: 12px 16px;
+  background: var(--thead);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journal__table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-dim);
+  vertical-align: middle;
+}
+
+.journal__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.journal__time {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.journal__room {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.journal__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.journal__name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ---------- Avatars (initiales) ---------- */
+.journal__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.journal__avatar--blue   { background: var(--av-blue-bg, #173760);   color: var(--blue-light, #69a7ff); }
+.journal__avatar--purple { background: var(--av-purple-bg, #302858); color: var(--purple-light, #ac89ff); }
+.journal__avatar--green  { background: var(--av-green-bg, #123e3c);  color: var(--green-light, #48d7a1); }
+.journal__avatar--red    { background: var(--av-red-bg, #412536);    color: var(--red-light, #ff7891); }
+
+/* ---------- Entrée / Sortie ---------- */
+.journal__dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.journal__dir--entree { color: var(--green-light, #48d7a1); }
+.journal__dir--sortie { color: var(--accent, #428bff); }
+
+/* ---------- Autorisé / Refusé ---------- */
+.journal__result {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.journal__result::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.journal__result--autorise { color: var(--ok, #37d49b); }
+.journal__result--refuse   { color: var(--danger, #f2576b); }
+
+.journal__reason {
+  margin-top: 3px;
+  font-size: 9px;
+  color: var(--muted);
+}

@@ -1,0 +1,343 @@
+/* ================= Page ================= */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stats__filters {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.stats__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.stats__select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.stats__select select {
+  appearance: none;
+  height: 36px;
+  min-width: 140px;
+  padding: 0 32px 0 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stats__select svg {
+  position: absolute;
+  right: 11px;
+  pointer-events: none;
+}
+
+.stats__duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* ================= Panel ================= */
+.panel {
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.panel__sub {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.legend__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, #428bff);
+}
+
+.stats__count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(242, 87, 107, 0.14);
+  color: var(--danger, #f2576b);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ================= Courbe (AreaChart) ================= */
+.area__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.area__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.area__fill {
+  fill: var(--accent-soft, rgba(66, 139, 255, 0.12));
+}
+
+.area__line {
+  fill: none;
+  stroke: var(--accent, #428bff);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.area__dot {
+  fill: var(--card);
+  stroke: var(--accent, #428bff);
+  stroke-width: 2;
+}
+
+.area__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ================= Alertes ================= */
+.alerts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alerts__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.alerts__item:first-child { padding-top: 0; }
+
+.alerts__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.alerts__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.alerts__icon--red    { background: rgba(242, 87, 107, 0.14); color: var(--danger, #f2576b); }
+.alerts__icon--orange { background: rgba(245, 165, 36, 0.14); color: #f5a524; }
+.alerts__icon--blue   { background: var(--accent-soft);       color: var(--accent, #428bff); }
+
+.alerts__title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.alerts__detail {
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ================= Taux d'occupation ================= */
+.heat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heat__row {
+  display: grid;
+  grid-template-columns: 36px repeat(8, 1fr);
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.heat__row--head span {
+  text-align: center;
+}
+
+.heat__cell {
+  height: 24px;
+  border-radius: 5px;
+  background: var(--accent, #428bff);
+}
+
+/* ================= Refus par salle ================= */
+.bars {
+  display: flex;
+  gap: 14px;
+}
+
+.bars__col {
+  flex: 1;
+  min-width: 0;
+}
+
+.bars__track {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  height: 170px;
+}
+
+.bars__value {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bars__bar {
+  width: 100%;
+  max-width: 34px;
+  background: var(--danger, #f2576b);
+  border-radius: 6px 6px 0 0;
+}
+
+.bars__label {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ================= Répartition par rôle ================= */
+.donut {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 6px 0;
+}
+
+.donut__chart {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.donut__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.donut__seg--blue   { stroke: var(--accent, #428bff); }
+.donut__seg--purple { stroke: var(--purple-light, #ac89ff); }
+.donut__seg--green  { stroke: var(--ok, #37d49b); }
+
+.donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut__center b {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.donut__center span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.donut__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.donut__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.donut__legend b {
+  margin-left: 8px;
+  color: var(--text);
+}
+
+.donut__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.donut__dot--blue   { background: var(--accent, #428bff); }
+.donut__dot--purple { background: var(--purple-light, #ac89ff); }
+.donut__dot--green  { background: var(--ok, #37d49b); }
+
+/* ================= Petits écrans ================= */
+@media (max-width: 900px) {
+  .stats__duo { grid-template-columns: 1fr; }
+}
