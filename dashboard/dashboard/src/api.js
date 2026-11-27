@@ -9,7 +9,8 @@ async function req(path, options) {
 }
 
 export const ping = () => req("/");
-export const getAcces = () => req("/statistiques/derniers-acces?limite=500&jours=30");
+export const getAcces = (jours = 30, limite = 500) =>
+  req(`/statistiques/derniers-acces?limite=${limite}&jours=${jours}`);
 export const getSalles = () => req("/salles");
 export const getUtilisateurs = () => req("/utilisateurs");
 export const autoriserManuellement = (body) =>
@@ -18,3 +19,13 @@ export const autoriserManuellement = (body) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+
+// ---- Gestion : utilisateurs, badges, salles, autorisations ----
+export const send = (method, path, body) =>
+  req(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+export const getBadges = () => req("/badges");
+export const getAutorisations = () => req("/autorisations");

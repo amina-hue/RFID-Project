@@ -6,6 +6,7 @@ import { ping } from "../api";
 import "./layout.css";
 
 const TITRES = {
+  "/": ["Vue d'ensemble", "Supervision en temps réel des salles de travaux pratiques"],
   "/journal": ["Journal des accès", "Entrées dans les salles de TP, refus inclus"],
   "/statistiques": ["Statistiques", "Fréquentation des salles"],
   "/utilisateurs": ["Utilisateurs et badges", "Gestion des comptes et des badges"],
@@ -15,6 +16,14 @@ const TITRES = {
 export default function AppLayout() {
   const [theme, setTheme] = useState("dark");
   const [online, setOnline] = useState(false);
+    const [reduite, setReduite] = useState(() => {
+    try { return localStorage.getItem("nav-reduite") === "1"; } catch { return false; }
+  });
+  const basculerNav = () => {
+    const v = !reduite;
+    setReduite(v);
+    try { localStorage.setItem("nav-reduite", v ? "1" : "0"); } catch { /* stockage indisponible */ }
+  };
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -27,13 +36,14 @@ export default function AppLayout() {
   const [title, subtitle] = TITRES[pathname] || ["UniAccess", ""];
 
   return (
-    <div className="app" data-theme={theme}>
-      <Sidebar />
+    <div className={"app" + (reduite ? " app--reduite" : "")} data-theme={theme}>      <Sidebar />
       <div className="app__main">
         <Topbar
           title={title}
           subtitle={subtitle}
           online={online}
+                    navReduite={reduite}
+          onToggleNav={basculerNav}
           theme={theme}
           onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
         />

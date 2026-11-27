@@ -35,6 +35,7 @@ export default function Sidebar() {
             key={to}
             to={to}
             end={end}
+            title={label}
             className={({ isActive }) =>
               "sidebar__link" + (isActive ? " is-active" : "")
             }

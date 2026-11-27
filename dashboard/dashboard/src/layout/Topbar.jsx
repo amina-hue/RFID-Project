@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
-
+import { Sun, Moon, PanelLeft } from "lucide-react";
 function useClock() {
   const [now, setNow] = useState(new Date());
   useEffect(() => {
@@ -17,6 +16,8 @@ export default function Topbar({
   readers = null,
   theme = "dark",
   onToggleTheme,
+  navReduite = false,
+  onToggleNav,
 }) {
   const now = useClock();
   const time = now.toLocaleTimeString("fr-FR");
@@ -28,10 +29,21 @@ export default function Topbar({
 
   return (
     <header className="topbar">
+            <div className="topbar__left">
+      <button
+        className="topbar__nav"
+        onClick={onToggleNav}
+        aria-label={navReduite ? "Agrandir le menu" : "Réduire le menu"}
+        aria-expanded={!navReduite}
+      >
+        <PanelLeft size={16} />
+      </button>
       <div className="topbar__titles">
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
       </div>
+
+           </div>
 
       <div className="topbar__right">
         <div className="topbar__status">
