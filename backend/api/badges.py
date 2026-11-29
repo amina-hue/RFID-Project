@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from database.sqlite_db import get_connection
+from services import mqtt_service
 
 router = APIRouter(prefix="/badges", tags=["Badges"])
 
@@ -69,7 +70,11 @@ def lister(utilisateur_id: int | None = None):
         return [dict(ligne) for ligne in lignes]
     finally:
         con.close()
-
+        
+@router.get("/dernier-scan")
+def dernier_scan():
+    """Dernier badge scanné (sert au formulaire d'ajout d'utilisateur)."""
+    return dict(mqtt_service.dernier_scan)
 
 @router.get("/{badge_id}")
 def lire(badge_id: int):

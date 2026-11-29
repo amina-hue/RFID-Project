@@ -29,3 +29,4 @@ export const send = (method, path, body) =>
   });
 export const getBadges = () => req("/badges");
 export const getAutorisations = () => req("/autorisations");
+export const getDernierScan = () => req("/badges/dernier-scan");

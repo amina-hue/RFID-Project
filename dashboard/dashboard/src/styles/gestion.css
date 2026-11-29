@@ -77,3 +77,35 @@
 .g-modal__actions { display: flex; justify-content: flex-end; gap: 10px; }
 .g-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 800px) { .g-salles, .g-deux { grid-template-columns: 1fr; } }
+
+
+
+
+
+
+/* ---------- Zone de scan du badge ---------- */
+.g-scan-bloc { display: flex; flex-direction: column; gap: 8px; }
+.g-scan-titre { font-size: 11px; color: var(--muted); }
+
+.g-scan {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 20px 16px; border-radius: 12px;
+  font: inherit; color: var(--text); text-align: center;
+  background: var(--accent-soft); border: 1.5px dashed var(--accent);
+}
+button.g-scan { cursor: pointer; }
+button.g-scan:hover { filter: brightness(1.15); }
+.g-scan svg { color: var(--accent); }
+.g-scan b { font-size: 14px; }
+.g-scan small { font-size: 11px; color: var(--muted); }
+
+.g-scan--attente svg { animation: g-pulse 1.2s ease-in-out infinite; }
+.g-scan--ok { border-style: solid; border-color: var(--ok); background: var(--green-soft, rgba(34, 197, 94, .12)); }
+.g-scan--ok svg { color: var(--ok); }
+.g-scan__uid { font-family: ui-monospace, monospace; font-size: 16px; letter-spacing: .08em; }
+
+.g-lien { align-self: center; background: none; border: 0; padding: 4px; font: inherit; font-size: 12px; color: var(--accent); cursor: pointer; }
+.g-lien:hover { text-decoration: underline; }
+
+@keyframes g-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .g-scan--attente svg { animation: none; } }

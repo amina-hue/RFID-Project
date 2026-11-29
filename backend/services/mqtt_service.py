@@ -13,6 +13,9 @@ MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
 MQTT_USER = os.getenv("MQTT_USER")            # à remplir quand Mosquitto aura un mot de passe
 MQTT_PASSWORD = os.getenv("MQTT_PASSWORD")
 
+# Dernier badge scanné, gardé en mémoire
+dernier_scan = {"uid": None, "salle": None, "heure": None}
+
 
 def on_connect(client, userdata, flags, reason_code, properties):
     print("Connecté à MQTT (code :", reason_code, ")")
@@ -27,7 +30,9 @@ def on_message(client, userdata, msg):
     except Exception as e:
         print("Message illisible :", msg.payload, e)
         return
-
+    dernier_scan["uid"] = uid
+    dernier_scan["salle"] = salle
+    dernier_scan["heure"] = time.time()
     try:
         autorise, raison, nom, role = decider(uid, salle)
     except Exception as e:

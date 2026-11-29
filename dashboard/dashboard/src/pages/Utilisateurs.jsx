@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Search, Pencil, Ban, RotateCcw } from "lucide-react";
-import { getUtilisateurs, getBadges, getAutorisations, getSalles, getAcces, send } from "../api";
+// import { Search, Pencil, Ban, RotateCcw } from "lucide-react";
+import { Search, Pencil, Ban, RotateCcw, CreditCard, Check } from "lucide-react";
+// import { getUtilisateurs, getBadges, getAutorisations, getSalles, getAcces, send } from "../api";
+
+import { getUtilisateurs, getBadges, getAutorisations, getSalles, getAcces, getDernierScan, send } from "../api";
 import { Avatar, Modal, ROLES, lireDate, quand } from "./outils";
 import "../styles/gestion.css";
 
@@ -119,6 +122,38 @@ function Formulaire({ user, badge, onClose, onDone }) {
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
 
+    const [attente, setAttente] = useState(false); // true = on attend un scan
+  const [base, setBase] = useState(null);        // le dernier scan avant qu'on clique
+
+    const [manuel, setManuel] = useState(false); // true = saisie de l'UID à la main
+
+  const lancerScan = async () => {
+    setErreur("");
+    try {
+      const actuel = await getDernierScan();
+      setBase(actuel.heure);
+      setAttente(true);
+    } catch (e) {
+      setErreur(e.message);
+    }
+  };
+
+  useEffect(() => {
+    if (!attente) return;
+    const id = setInterval(async () => {
+      try {
+        const s = await getDernierScan();
+        if (s.heure && s.heure !== base) {
+          setUid(s.uid);
+          setAttente(false);
+        }
+      } catch {
+        // le serveur ne répond pas : on réessaiera dans 1 seconde
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  }, [attente, base]);
+
   const valider = async () => {
     const [prenom, ...reste] = nom.trim().split(/\s+/);
     if (!prenom || reste.length === 0) return setErreur("Saisis le prénom et le nom.");
@@ -152,14 +187,61 @@ function Formulaire({ user, badge, onClose, onDone }) {
         <input value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Prénom Nom" />
       </label>
       <div className="g-deux">
-        <label>Rôle
+        {/* <label>Rôle
           <select value={role} onChange={(e) => setRole(e.target.value)}>
             {Object.entries(ROLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </label>
         <label>UID du badge
           <input value={uid} onChange={(e) => setUid(e.target.value)} placeholder="A1B2C3D4" />
-        </label>
+        </label> 
+                <label>UID du badge
+          <input value={uid} onChange={(e) => setUid(e.target.value)} placeholder="A1B2C3D4" />
+          <button
+            type="button"
+            className="g-secondaire"
+            onClick={attente ? () => setAttente(false) : lancerScan}
+          >
+            {attente ? "En attente du badge… (annuler)" : "Scanner le badge"}
+          </button>
+        </label> */}
+              <label>Rôle
+        <select value={role} onChange={(e) => setRole(e.target.value)}>
+          {Object.entries(ROLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+      </label>
+
+      <div className="g-scan-bloc">
+        <span className="g-scan-titre">Badge</span>
+
+        {manuel ? (
+          <>
+            <input value={uid} onChange={(e) => setUid(e.target.value)} placeholder="A1B2C3D4" />
+            <button type="button" className="g-lien" onClick={() => setManuel(false)}>Revenir au scan</button>
+          </>
+        ) : attente ? (
+          <div className="g-scan g-scan--attente">
+            <CreditCard size={22} />
+            <b>Approchez le badge du lecteur…</b>
+            <button type="button" className="g-lien" onClick={() => setAttente(false)}>Annuler</button>
+          </div>
+        ) : uid ? (
+          <div className="g-scan g-scan--ok">
+            <Check size={22} />
+            <b className="g-scan__uid">{uid}</b>
+            <button type="button" className="g-lien" onClick={lancerScan}>Rescanner</button>
+          </div>
+        ) : (
+          <>
+            <button type="button" className="g-scan" onClick={lancerScan}>
+              <CreditCard size={22} />
+              <b>Scanner un badge</b>
+              <small>Cliquez, puis approchez le badge du lecteur</small>
+            </button>
+            <button type="button" className="g-lien" onClick={() => setManuel(true)}>Saisir l’UID à la main</button>
+          </>
+        )}
+      </div>
       </div>
       {erreur && <div className="g-erreur">{erreur}</div>}
       <div className="g-modal__actions">
