@@ -37,13 +37,26 @@ import VueEnsemble from "./pages/VueEnsemble";
 import Statistiques from "./pages/Statistiques";
 import Utilisateurs from "./pages/Utilisateurs";
 import Salles from "./pages/Salles";
+import RequireAuth from "./auth/RequireAuth";
+import LoginPage from "./pages/Login/LoginPage";
+import ChoixRole from "./pages/Login/ChoixRole";
+import Bienvenue from "./pages/Login/Bienvenue";
 
 export default function App() {
   return (
     <Routes>
-      {/* Vue enseignant : page seule, sans sidebar */}
-      <Route path="prof" element={<JournalProf />} />
+      {/* Connexion */}
+      <Route path="connexion" element={<LoginPage />} />
+      <Route path="connexion/role" element={<ChoixRole />} />
+      <Route path="connexion/bienvenue" element={<Bienvenue />} />
 
+      {/* Vue enseignant : page seule, sans sidebar */}
+      <Route element={<RequireAuth roles={["enseignant"]} />}>
+        <Route path="prof" element={<JournalProf />} />
+      </Route>
+
+      {/* Tableau de bord administrateur */}
+      <Route element={<RequireAuth roles={["admin"]} />}>
       <Route element={<AppLayout />}>
         {/* <Route index element={<Placeholder />} /> */}
         <Route index element={<VueEnsemble />} />
@@ -56,6 +69,7 @@ export default function App() {
         <Route path="statistiques" element={<Statistiques />} />
 <Route path="utilisateurs" element={<Utilisateurs />} />
         <Route path="salles" element={<Salles />} />
+      </Route>
       </Route>
     </Routes>
   );
