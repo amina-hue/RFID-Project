@@ -173,6 +173,8 @@
 }
 .topbar__theme:hover { color: var(--text); }
 .topbar__theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topbar__logout:hover { color: var(--danger); border-color: var(--danger); }
+.topbar__logout:hover { color: var(--danger); border-color: var(--danger); }
 
 /* ---------- Menu réduit (bouton dans la navbar) ---------- */
 .app { transition: grid-template-columns .2s ease; }

@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { Sun, Moon, PanelLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Sun, Moon, PanelLeft, LogOut } from "lucide-react";
+import { seDeconnecter } from "../auth/session";
+
 function useClock() {
   const [now, setNow] = useState(new Date());
   useEffect(() => {
@@ -20,6 +23,11 @@ export default function Topbar({
   onToggleNav,
 }) {
   const now = useClock();
+  const navigate = useNavigate();
+  const deconnexion = () => {
+    seDeconnecter();
+    navigate("/connexion", { replace: true });
+  };
   const time = now.toLocaleTimeString("fr-FR");
   const date = now.toLocaleDateString("fr-FR", {
     weekday: "long",
@@ -29,21 +37,20 @@ export default function Topbar({
 
   return (
     <header className="topbar">
-            <div className="topbar__left">
-      <button
-        className="topbar__nav"
-        onClick={onToggleNav}
-        aria-label={navReduite ? "Agrandir le menu" : "Réduire le menu"}
-        aria-expanded={!navReduite}
-      >
-        <PanelLeft size={16} />
-      </button>
-      <div className="topbar__titles">
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
+      <div className="topbar__left">
+        <button
+          className="topbar__nav"
+          onClick={onToggleNav}
+          aria-label={navReduite ? "Agrandir le menu" : "Réduire le menu"}
+          aria-expanded={!navReduite}
+        >
+          <PanelLeft size={16} />
+        </button>
+        <div className="topbar__titles">
+          <h1>{title}</h1>
+          {subtitle && <p>{subtitle}</p>}
+        </div>
       </div>
-
-           </div>
 
       <div className="topbar__right">
         <div className="topbar__status">
@@ -69,6 +76,15 @@ export default function Topbar({
           aria-label="Changer de thème"
         >
           {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+
+        <button
+          className="topbar__theme topbar__logout"
+          onClick={deconnexion}
+          aria-label="Se déconnecter"
+          title="Se déconnecter"
+        >
+          <LogOut size={16} />
         </button>
       </div>
     </header>
