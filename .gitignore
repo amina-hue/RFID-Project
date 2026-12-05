@@ -4,3 +4,4 @@ __pycache__/
 *.tar
 rfid.db
 *.zip
+.env

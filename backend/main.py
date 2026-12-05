@@ -1,4 +1,8 @@
 """Point d'entrée : lance l'API et le moteur de décision MQTT."""
+from dotenv import load_dotenv
+
+load_dotenv()  # doit rester avant les imports du projet (AUTH_SECRET lu à l'import)
+
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI

@@ -110,7 +110,9 @@ def creer(c: CompteIn, moi: dict = Depends(compte_courant)):
     email, u["prenom"], temporaire,
     par=f"{moi['prenom']} {moi['nom']}", reponse_a=moi["email"],
 )
+            
             compte["email_envoye"] = True
+            compte["mot_de_passe_temporaire"] = temporaire   # affiché aussi à l'admin
         except Exception as e:
             print("Envoi e-mail impossible :", e)
             compte["email_envoye"] = False

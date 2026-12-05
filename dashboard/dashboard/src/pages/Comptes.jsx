@@ -15,7 +15,7 @@ export default function Comptes() {
   const [q, setQ] = useState("");
   const [erreur, setErreur] = useState("");
   const [creation, setCreation] = useState(false);
-  const [secret, setSecret] = useState(null); // { titre, email, motDePasse }
+  const [secret, setSecret] = useState(null); // { titre, email, motDePasse, emailEnvoye }
   const moi = getSession()?.email;
 
   const charger = useCallback(async () => {
@@ -44,7 +44,12 @@ export default function Comptes() {
     if (!window.confirm(`Générer un nouveau mot de passe temporaire pour ${c.prenom} ${c.nom} ?\nL'ancien ne fonctionnera plus.`)) return;
     try {
       const r = await reinitialiserCompte(c.id);
-      setSecret({ titre: "Mot de passe réinitialisé", email: r.email, motDePasse: r.mot_de_passe_temporaire });
+      setSecret({
+        titre: "Mot de passe réinitialisé",
+        email: r.email,
+        motDePasse: r.mot_de_passe_temporaire,
+        emailEnvoye: r.email_envoye,
+      });
       charger();
     } catch (e) { setErreur(e.message); }
   }
@@ -112,7 +117,12 @@ export default function Comptes() {
           onClose={() => setCreation(false)}
           onDone={(r) => {
             setCreation(false);
-            setSecret({ titre: "Compte créé", email: r.email, motDePasse: r.mot_de_passe_temporaire });
+            setSecret({
+              titre: "Compte créé",
+              email: r.email,
+              motDePasse: r.mot_de_passe_temporaire,
+              emailEnvoye: r.email_envoye,
+            });
             charger();
           }}
         />
@@ -172,7 +182,7 @@ function NouveauCompte({ candidats, onClose, onDone }) {
               <label key={r}><input type="checkbox" checked={roles.includes(r)} onChange={() => basculerRole(r)} />{ROLES[r]}</label>
             ))}
           </div>
-          <p className="g-doux">Un mot de passe temporaire sera généré. La personne devra le changer à sa première connexion.</p>
+          <p className="g-doux">Un mot de passe temporaire sera généré et envoyé par e-mail. La personne devra le changer à sa première connexion.</p>
           {erreur && <div className="g-erreur">{erreur}</div>}
           <div className="g-modal__actions">
             <button className="g-secondaire" onClick={onClose}>Annuler</button>
@@ -184,7 +194,7 @@ function NouveauCompte({ candidats, onClose, onDone }) {
   );
 }
 
-function MotDePasseTemporaire({ titre, email, motDePasse, onClose }) {
+function MotDePasseTemporaire({ titre, email, motDePasse, emailEnvoye, onClose }) {
   const [copie, setCopie] = useState(false);
   async function copier() {
     try {
@@ -197,17 +207,28 @@ function MotDePasseTemporaire({ titre, email, motDePasse, onClose }) {
       <div className="g-secret">
         <small>Identifiant</small>
         <b>{email}</b>
-        <small>Mot de passe temporaire</small>
-        <code>{motDePasse}</code>
-        <button className="g-secondaire" onClick={copier}>
-          {copie ? <><Check size={14} /> Copié</> : <><Copy size={14} /> Copier le mot de passe</>}
-        </button>
+        {motDePasse && (
+          <>
+            <small>Mot de passe temporaire</small>
+            <code>{motDePasse}</code>
+            <button className="g-secondaire" onClick={copier}>
+              {copie ? <><Check size={14} /> Copié</> : <><Copy size={14} /> Copier le mot de passe</>}
+            </button>
+          </>
+        )}
       </div>
-      <p className="g-alerte">
-        Ce mot de passe ne sera plus jamais affiché. Transmettez-le à la personne : elle devra en choisir un
-        nouveau dès sa première connexion.
-      </p>
-      <div className="g-modal__actions"><button className="g-primaire" onClick={onClose}>J’ai noté le mot de passe</button></div>
+
+            {emailEnvoye ? (
+        <p className="g-doux">
+          Un e-mail contenant le mot de passe temporaire a été envoyé à <b>{email}</b>.
+          Si la personne ne le voit pas, demandez-lui de regarder dans ses courriers indésirables.
+        </p>
+      ) : (
+        <p className="g-alerte">
+          L’envoi de l’e-mail a échoué. ...
+        </p>
+      )}
+      <div className="g-modal__actions"><button className="g-primaire" onClick={onClose}>Fermer</button></div>
     </Modal>
   );
 }
