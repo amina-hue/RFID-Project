@@ -1,55 +1,45 @@
-"""Remplit la base SQLite (rfid.db) avec des données de test.
+"""Prépare la base SQLite (rfid.db) : crée les tables et le premier compte admin.
 
-Usage (depuis le dossier backend/, avec le venv activé) :
-  python init_db.py            # remplit la base si elle est vide
-  python init_db.py --reset    # efface tout et recrée les données de test
+Tout le reste (utilisateurs, badges, salles, autorisations) se crée depuis l'application.
+
+Usage (depuis backend/, venv activé) :
+  python init_db.py            # crée les tables, et le premier admin si aucun compte n'existe
+  python init_db.py --reset    # efface TOUT puis recrée les tables
 """
 import sys
+from getpass import getpass
 
 from database.sqlite_db import get_connection, init_schema
-
-DEBUT = "2026-01-01 00:00:00"
-FIN = "2027-12-31 23:59:59"
-
-utilisateurs = [
-    # (nom, prenom, matricule, role)
-    ("Albane", "Amina", "ADM001", "admin"),
-    ("Belarbi", "Tinhinane", "ETU001", "etudiant"),
-    ("Benazzouz", "Sonia", "ETU002", "etudiant"),
-    ("Melissa", "Azil", "ETU003", "etudiant"),
-    ("Periode", "Test", "ETU004", "etudiant"),
-]
-
-# Seulement les VRAIS badges. statut : 'actif' ou 'revoque' (du texte, pas 1 ou 0)
-badges = [
-    # (uid, matricule, statut)
-    ("D7F3DF3A", "ETU002", "actif"),     # vrai badge 1 : accepté
-    ("4C31C733", "ETU003", "revoque"),   # vrai badge 2 : révoqué, donc refusé
-]
-
-salles = [
-    ("salle1", "Salle TP 1"),
-    ("salle2", "Salle TP 2"),
-]
-
-autorisations = [
-    # (matricule, salle, date_debut, date_fin)
-    ("ADM001", "salle1", DEBUT, FIN),
-    ("ADM001", "salle2", DEBUT, FIN),
-    ("ETU001", "salle1", DEBUT, FIN),
-    ("ETU002", "salle1", DEBUT, FIN),
-    ("ETU002", "salle2", DEBUT, FIN),
-    ("ETU003", "salle1", DEBUT, FIN),
-    ("ETU004", "salle1", "2025-01-01 00:00:00", "2025-12-31 23:59:59"),  # expirée
-]
+from services.auth_service import hacher_mot_de_passe
 
 
 def vider(con):
-    """Efface toutes les données (dans l'ordre, à cause des liens entre tables)."""
-    for table in ("autorisations", "badges", "salles", "utilisateurs"):
+    for table in ("comptes", "autorisations", "badges", "salles", "utilisateurs"):
         con.execute(f"DELETE FROM {table}")
-    con.execute("DELETE FROM sqlite_sequence")   # remet les numéros d'id à 1
+    con.execute("DELETE FROM sqlite_sequence")
     con.commit()
+
+
+def creer_premier_admin(con):
+    print("Création du premier compte administrateur :")
+    prenom = input("  Prénom : ").strip()
+    nom = input("  Nom : ").strip()
+    email = input("  Email : ").strip().lower()
+    mot_de_passe = getpass("  Mot de passe : ")
+    if not (prenom and nom and email and mot_de_passe):
+        print("Tous les champs sont obligatoires, abandon.")
+        return
+    cur = con.execute(
+        "INSERT INTO utilisateurs (nom, prenom, matricule, role) VALUES (?,?,?,?)",
+        (nom, prenom, "ADM001", "admin"),
+    )
+    con.execute(
+        "INSERT INTO comptes (email, mot_de_passe, prenom, nom, roles, utilisateur_id) "
+        "VALUES (?,?,?,?,?,?)",
+        (email, hacher_mot_de_passe(mot_de_passe), prenom, nom, "admin", cur.lastrowid),
+    )
+    con.commit()
+    print("Compte admin créé. Connectez-vous avec cet email.")
 
 
 init_schema()
@@ -58,31 +48,9 @@ try:
     if "--reset" in sys.argv:
         vider(con)
         print("Anciennes données effacées.")
-
-    deja = con.execute("SELECT COUNT(*) FROM utilisateurs").fetchone()[0]
-    if deja:
-        print("La base contient déjà des données : rien à ajouter.")
-        print("Pour tout recréer : python init_db.py --reset")
+    if con.execute("SELECT COUNT(*) FROM comptes").fetchone()[0] == 0:
+        creer_premier_admin(con)
     else:
-        con.executemany(
-            "INSERT INTO utilisateurs (nom, prenom, matricule, role) VALUES (?,?,?,?)",
-            utilisateurs,
-        )
-        con.executemany("INSERT INTO salles (nom, localisation) VALUES (?,?)", salles)
-        for uid, matricule, statut in badges:
-            con.execute(
-                "INSERT INTO badges (uid, utilisateur_id, statut) "
-                "VALUES (?, (SELECT id FROM utilisateurs WHERE matricule = ?), ?)",
-                (uid, matricule, statut),
-            )
-        for matricule, salle, debut, fin in autorisations:
-            con.execute(
-                "INSERT INTO autorisations (utilisateur_id, salle_id, date_debut, date_fin) "
-                "VALUES ((SELECT id FROM utilisateurs WHERE matricule = ?), "
-                "(SELECT id FROM salles WHERE nom = ?), ?, ?)",
-                (matricule, salle, debut, fin),
-            )
-        con.commit()
-        print("Base rfid.db prête.")
+        print("Base prête (un compte existe déjà).")
 finally:
     con.close()

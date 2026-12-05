@@ -1,0 +1,10 @@
+.g-roles { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.g-aide { padding: 12px 14px; border-radius: 9px; font-size: 13px; background: var(--accent-soft); color: var(--text); }
+.g-aide a { color: var(--accent); }
+.g-secret { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 10px; border: 1px dashed var(--accent); background: var(--accent-soft); }
+.g-secret code { font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: .12em; color: var(--text); word-break: break-all; }
+.g-secret small { font-size: 11px; color: var(--muted); }
+.g-alerte { padding: 10px 14px; border-radius: 9px; font-size: 12px; background: rgba(245,158,11,.12); color: #f59e0b; }
+.g-cases { display: flex; gap: 18px; }
+.g-cases label { flex-direction: row !important; align-items: center; gap: 8px !important; font-size: 13px !important; color: var(--text) !important; }
+.g-cases input { width: auto !important; height: auto !important; }

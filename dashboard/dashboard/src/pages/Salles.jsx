@@ -3,6 +3,7 @@ import { Search, DoorOpen, ChevronRight } from "lucide-react";
 import { getUtilisateurs, getAutorisations, getSalles, getAcces, send } from "../api";
 import { Avatar, ROLES, lireDate, jourFr, ilya } from "./outils";
 import "../styles/gestion.css";
+import GestionSalles from "../components/GestionSalles";
 
 function statutAuto(a) {
   if (!a) return ["—", ""];
@@ -50,15 +51,15 @@ export default function Salles() {
     return out;
   }, [d]);
 
-  const basculer = async (user, auto) => {
+    const basculer = async (user, auto) => {
     try {
-      if (auto) await send("PATCH", `/autorisations/${auto.id}/${auto.statut === "active" ? "suspendre" : "activer"}`);
-      else {
-        // Nouvelle autorisation : de aujourd'hui à dans un an (les dates se modifient via l'API)
-        const debut = new Date(), fin = new Date();
-        fin.setFullYear(fin.getFullYear() + 1);
-        const iso = (x) => x.toISOString().slice(0, 10) + "T00:00:00";
-        await send("POST", "/autorisations", { utilisateur_id: user.id, salle_id: salle.id, date_debut: iso(debut), date_fin: iso(fin) });
+      if (auto) {
+        // Valide : on suspend. Sinon (suspendue ou expirée) : on réactive, ce qui renouvelle la période
+        const action = statutAuto(auto)[0] === "Valide" ? "suspendre" : "activer";
+        await send("PATCH", `/autorisations/${auto.id}/${action}`);
+      } else {
+        // Nouvelle autorisation : sans dates, l'API applique du jour même à la fin du semestre
+        await send("POST", "/autorisations", { utilisateur_id: user.id, salle_id: salle.id });
       }
       charger();
     } catch (e) { setErreur(e.message); }
@@ -70,15 +71,14 @@ export default function Salles() {
 
   return (
     <div className="g-page">
-      <div className="g-onglets" role="tablist">
-        {[["etat", "État des salles"], ["autorisations", "Autorisations"]].map(([k, l]) => (
+            <div className="g-onglets" role="tablist">
+        {[["etat", "État des salles"], ["autorisations", "Autorisations"], ["gestion", "Gérer les salles"]].map(([k, l]) => (
           <button key={k} role="tab" aria-selected={onglet === k} className={onglet === k ? "is-on" : ""} onClick={() => setOnglet(k)}>{l}</button>
         ))}
       </div>
 
       {erreur && <div className="g-erreur">{erreur}</div>}
-      {!salle && !erreur && <p className="g-doux">Aucune salle enregistrée.</p>}
-
+{!salle && !erreur && onglet !== "gestion" && <p className="g-doux">Aucune salle enregistrée. Créez-en une dans l'onglet « Gérer les salles ».</p>}
       {salle && onglet === "etat" && (
         <>
           <section className="g-carte g-fiche">
@@ -156,8 +156,8 @@ export default function Salles() {
                       <td>{a ? <span className={"g-etat " + cl}>● {lib}</span> : <span className="g-doux">—</span>}</td>
                       <td>
                         <label className="g-bascule">
-                          <input type="checkbox" checked={a?.statut === "active"} onChange={() => basculer(u, a)}
-                            aria-label={`Autorisation de ${u.prenom} ${u.nom}`} />
+                          <input type="checkbox" checked={statutAuto(a)[0] === "Valide"} onChange={() => basculer(u, a)}
+  aria-label={`Autorisation de ${u.prenom} ${u.nom}`} />
                           <span />
                         </label>
                       </td>
@@ -168,6 +168,7 @@ export default function Salles() {
           </table>
         </section>
       )}
+      {onglet === "gestion" && <GestionSalles onChange={charger} />}
     </div>
   );
 }

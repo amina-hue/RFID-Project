@@ -3,3 +3,4 @@ badges.db
 __pycache__/
 *.tar
 rfid.db
+*.zip

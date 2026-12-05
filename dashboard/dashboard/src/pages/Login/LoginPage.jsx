@@ -22,7 +22,8 @@ export default function LoginPage() {
     setOccupe(true);
     try {
       const session = await seConnecter(email, motDePasse);
-      navigate(session.roleActif ? "/connexion/bienvenue" : "/connexion/role", { replace: true });
+      if (session.doitChanger) navigate("/connexion/mot-de-passe", { replace: true });
+      else navigate(session.roleActif ? "/connexion/bienvenue" : "/connexion/role", { replace: true });
     } catch (err) {
       setErreur(err.message);
       setOccupe(false);

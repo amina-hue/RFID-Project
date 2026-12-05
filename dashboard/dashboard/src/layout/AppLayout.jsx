@@ -11,6 +11,8 @@ const TITRES = {
   "/statistiques": ["Statistiques", "Fréquentation des salles"],
   "/utilisateurs": ["Utilisateurs et badges", "Gestion des comptes et des badges"],
   "/salles": ["Salles et autorisations", "Qui peut entrer dans quelle salle"],
+  "/comptes": ["Comptes de connexion", "Accès au tableau de bord : enseignants et administrateurs"],
+  "/prof": ["Journal", "Historique des accès à mes salles"],
 };
 
 export default function AppLayout() {

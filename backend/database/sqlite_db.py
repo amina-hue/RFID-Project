@@ -38,6 +38,18 @@ CREATE TABLE IF NOT EXISTS autorisations (
     date_fin       TEXT NOT NULL,
     statut         TEXT NOT NULL DEFAULT 'active'  -- active, suspendue
 );
+
+CREATE TABLE IF NOT EXISTS comptes (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    email          TEXT NOT NULL UNIQUE,
+    mot_de_passe   TEXT NOT NULL,          -- empreinte du mot de passe, jamais le mot de passe lui-même
+    prenom         TEXT NOT NULL,
+    nom            TEXT NOT NULL,
+    roles          TEXT NOT NULL,          -- 'admin', 'enseignant' ou 'enseignant,admin'
+    utilisateur_id INTEGER REFERENCES utilisateurs(id) ON DELETE SET NULL,
+    actif          INTEGER NOT NULL DEFAULT 1,  -- 1 = peut se connecter, 0 = désactivé
+    doit_changer_mdp INTEGER NOT NULL DEFAULT 0 -- 1 = mot de passe temporaire : à changer à la prochaine connexion
+);
 """
 
 
@@ -54,6 +66,10 @@ def init_schema():
     con = get_connection()
     try:
         con.executescript(SCHEMA)
+        # Base créée avant l'ajout de la colonne doit_changer_mdp : on la complète
+        colonnes = [ligne[1] for ligne in con.execute("PRAGMA table_info(comptes)")]
+        if "doit_changer_mdp" not in colonnes:
+            con.execute("ALTER TABLE comptes ADD COLUMN doit_changer_mdp INTEGER NOT NULL DEFAULT 0")
         con.commit()
     finally:
         con.close()

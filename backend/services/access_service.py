@@ -2,6 +2,7 @@
 from datetime import datetime
 
 from database.sqlite_db import get_connection
+from services.periode import heure_autorisee
 
 
 def decider(uid: str, salle: str):
@@ -37,6 +38,9 @@ def decider(uid: str, salle: str):
             (badge["user_id"], ligne_salle["id"], maintenant, maintenant),
         ).fetchone()
         if valide:
+            # Autorisation valide, mais l'accès n'est permis que de 8h00 à 16h10
+            if not heure_autorisee():
+                return False, "hors_horaires", nom_complet, role
             return True, "ok", nom_complet, role
 
         # Refus : on précise si une autorisation existe mais hors période

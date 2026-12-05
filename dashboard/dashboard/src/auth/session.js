@@ -1,6 +1,7 @@
-// Session de connexion — SIMULÉE pour l'instant.
-// Le backend n'a pas encore de route d'authentification : quand elle existera
-// (ex. POST /auth/login), il suffira de remplacer le corps de seConnecter().
+// Session de connexion : l'email et le mot de passe sont vérifiés par l'API (POST /auth/login).
+// L'API renvoie un jeton, gardé ici le temps de l'onglet (sessionStorage) et envoyé par api.js.
+
+import { BASE } from "../config";
 
 const CLE = "uniaccess-session";
 
@@ -20,13 +21,6 @@ export const ROLES = {
   },
 };
 
-// Comptes de démonstration (mot de passe : demo1234)
-const COMPTES_DEMO = [
-  { email: "amel.benali@univ-lumiere.dz", motDePasse: "demo1234", prenom: "Amel", nom: "Benali", roles: ["enseignant", "admin"] },
-  { email: "karim.haddad@univ-lumiere.dz", motDePasse: "demo1234", prenom: "Karim", nom: "Haddad", roles: ["admin"] },
-  { email: "nadia.kaci@univ-lumiere.dz", motDePasse: "demo1234", prenom: "Nadia", nom: "Kaci", roles: ["enseignant"] },
-];
-
 export function getSession() {
   try {
     const texte = sessionStorage.getItem(CLE);
@@ -43,17 +37,31 @@ function ecrire(session) {
 }
 
 export async function seConnecter(email, motDePasse) {
-  await new Promise((r) => setTimeout(r, 400)); // simule le temps réseau
-  const mail = email.trim().toLowerCase();
-  const compte = COMPTES_DEMO.find((c) => c.email === mail && c.motDePasse === motDePasse);
-  if (!compte) throw new Error("Email ou mot de passe incorrect.");
+  let reponse;
+  try {
+    reponse = await fetch(BASE + "/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim(), mot_de_passe: motDePasse }),
+    });
+  } catch {
+    throw new Error("Serveur injoignable. Vérifiez que l'API est lancée.");
+  }
+  const data = await reponse.json().catch(() => null);
+  if (!reponse.ok) throw new Error(data?.detail || "Connexion impossible.");
+
+  const roles = (data.roles || []).filter((r) => ROLES[r]);
+  if (roles.length === 0) throw new Error("Ce compte n'a aucun rôle valide.");
+
   const session = {
-    email: compte.email,
-    prenom: compte.prenom,
-    nom: compte.nom,
-    roles: compte.roles,
+    email: data.email,
+    prenom: data.prenom,
+    nom: data.nom,
+    roles,
+    token: data.token,
+    doitChanger: !!data.doit_changer_mdp,   // mot de passe temporaire : à changer d'abord
     // un seul rôle : choisi d'office ; deux rôles : l'utilisateur choisit ensuite
-    roleActif: compte.roles.length === 1 ? compte.roles[0] : null,
+    roleActif: roles.length === 1 ? roles[0] : null,
   };
   ecrire(session);
   return session;
@@ -65,6 +73,18 @@ export function choisirRole(role) {
   const suite = { ...session, roleActif: role };
   ecrire(suite);
   return suite;
+}
+
+// Appelée quand l'API signale qu'un mot de passe temporaire doit être changé
+export function exigerChangementMdp() {
+  const session = getSession();
+  if (session) ecrire({ ...session, doitChanger: true });
+}
+
+// Appelée une fois le mot de passe changé
+export function motDePasseChange() {
+  const session = getSession();
+  if (session) ecrire({ ...session, doitChanger: false });
 }
 
 export function seDeconnecter() {

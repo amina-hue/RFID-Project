@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getAcces, getSalles, getUtilisateurs, autoriserManuellement } from "../api";
-import { creerDemo } from "./donnees-demo";
 import "./journal-prof.css";
 
 const RAISONS = {
@@ -8,6 +7,7 @@ const RAISONS = {
   badge_revoque: "badge révoqué",
   salle_non_autorisee: "salle non autorisée",
   hors_periode: "hors période",
+  hors_horaires: "hors horaires",
   salle_inconnue: "salle inconnue",
   erreur_interne: "erreur interne",
 };
@@ -20,11 +20,8 @@ const STATUTS = {
 const pad = (n) => String(n).padStart(2, "0");
 const jour = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const heure = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-// Valeurs par défaut de la maquette : aujourd'hui, de 08:00 à 18:00
+// Valeurs par défaut : aujourd'hui, de 08:00 à 18:00
 const initial = () => ({ salle: "", date: jour(new Date()), de: "08:00", a: "18:00", statut: "" });
-
-// true = toujours afficher les données de démonstration, même si l'API répond
-const FORCER_DEMO = false;
 
 function statutDe(e) {
   if (e.raison === "autorisation_manuelle") return "manuel";
@@ -36,17 +33,7 @@ function heureSortie(e) {
   return e.heure_sortie ? heure(new Date(e.heure_sortie)) : "—";
 }
 
-function useHorloge() {
-  const [now, setNow] = useState(new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return now.toLocaleTimeString("fr-FR");
-}
-
 export default function JournalProf() {
-  const horloge = useHorloge();
   const [acces, setAcces] = useState([]);
   const [salles, setSalles] = useState([]);
   const [users, setUsers] = useState([]);
@@ -54,15 +41,6 @@ export default function JournalProf() {
   const [filtres, setFiltres] = useState(initial); // filtres appliqués (bouton Filtrer)
   const [erreur, setErreur] = useState("");
   const [cible, setCible] = useState(null);
-  const [demo, setDemo] = useState(creerDemo);
-
-  // Sans API (ou FORCER_DEMO), on affiche les étudiants statiques de la maquette
-  const modeDemo = FORCER_DEMO || erreur !== "";
-  const source = modeDemo ? demo : acces;
-  const listeSalles = modeDemo
-    ? [...new Set(demo.map((e) => e.salle))].map((nom, id) => ({ id, nom }))
-    : salles;
-  const nbSalles = modeDemo ? 3 : salles.length;
 
   const charger = useCallback(() => {
     getAcces().then((d) => { setAcces(d); setErreur(""); }).catch((e) => setErreur(e.message));
@@ -83,12 +61,12 @@ export default function JournalProf() {
   // Pour une autorisation manuelle, l'entrée est l'heure du refus d'origine (d = heure de validation).
   const events = useMemo(
     () =>
-      source.map((e) => {
+      acces.map((e) => {
         const d = new Date(e.heure);
         const manuel = e.raison === "autorisation_manuelle";
         return { ...e, d, entree: manuel && e.refus_heure ? new Date(e.refus_heure) : d };
       }),
-    [source]
+    [acces]
   );
 
   // Les refus déjà autorisés à la main sont remplacés par la ligne « Manuel »
@@ -122,17 +100,6 @@ export default function JournalProf() {
     )
     .sort((a, b) => a.entree - b.entree);
 
-  // En démonstration : « Autoriser » ajoute une ligne Manuel locale, sans appeler l'API
-  const autoriserDemo = (e) =>
-    setDemo((d) => [
-      ...d,
-      {
-        heure: new Date().toISOString(), salle: e.salle, nom: e.nom, uid_hash: e.uid_hash,
-        resultat: "granted", raison: "autorisation_manuelle", valide_par: "Pr. Karim Haddad",
-        motif: null, refus_heure: e.heure,
-      },
-    ]);
-
   const set = (k) => (ev) => setF({ ...f, [k]: ev.target.value });
 
   const appliquer = (ev) => {
@@ -149,26 +116,17 @@ export default function JournalProf() {
   return (
     <div className="jp">
       <div className="jp-contenu">
-        <header className="jp-entete">
-          <div>
-            <h1>Journal</h1>
-            <p>Historique des accès à mes salles</p>
-          </div>
-          <div className="jp-entete__droite">
-            <span className="jp-lecture">Lecture seule</span>
-            <div className="jp-horloge">{horloge}</div>
-            {/* Bouton décoratif pour l'instant : aucune action branchée */}
-            <button type="button" className="jp-salles">Mes salles</button>
-          </div>
-        </header>
+        <div className="jp-entete" style={{ justifyContent: "flex-end" }}>
+          <span className="jp-lecture">Lecture seule</span>
+        </div>
 
         <div className="jp-presence">
           <div className="jp-presence__icone" aria-hidden="true" />
           <div>
             <span>Personnes présentes</span>
             <div className="jp-presence__valeur">
-              <b>{modeDemo ? 37 : presents}</b>
-              <em>sur {nbSalles} salle{nbSalles > 1 ? "s" : ""}</em>
+              <b>{presents}</b>
+              <em>sur {salles.length} salle{salles.length > 1 ? "s" : ""}</em>
             </div>
           </div>
         </div>
@@ -184,7 +142,7 @@ export default function JournalProf() {
           <label>Salle
             <select value={f.salle} onChange={set("salle")}>
               <option value="">Toutes</option>
-              {listeSalles.map((s) => <option key={s.id} value={s.nom}>{s.nom}</option>)}
+              {salles.map((s) => <option key={s.id} value={s.nom}>{s.nom}</option>)}
             </select>
           </label>
           <label>Date<input type="date" value={f.date} onChange={set("date")} /></label>
@@ -202,11 +160,7 @@ export default function JournalProf() {
           <button type="button" className="jp-lien" onClick={reinitialiser}>Réinitialiser</button>
         </form>
 
-        {modeDemo && (
-          <div className="jp-demo">
-            Données de démonstration{erreur ? ` (API injoignable : ${erreur})` : ""}
-          </div>
-        )}
+        {erreur && <div className="jp-erreur">API injoignable : {erreur}</div>}
 
         <div className="jp-tableau">
           <table>
@@ -240,7 +194,7 @@ export default function JournalProf() {
                     </td>
                     <td>
                       {st === "refuse" && (
-                        <button type="button" className="jp-btn jp-btn--contour" onClick={() => (modeDemo ? autoriserDemo(e) : setCible(e))}>
+                        <button type="button" className="jp-btn jp-btn--contour" onClick={() => setCible(e)}>
                           Autoriser
                         </button>
                       )}

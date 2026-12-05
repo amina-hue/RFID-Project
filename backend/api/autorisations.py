@@ -5,7 +5,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from database.sqlite_db import get_connection
-
+from services.periode import periode_autorisation, libelle
 router = APIRouter(prefix="/autorisations", tags=["Autorisations"])
 
 STATUTS = {"active", "suspendue"}
@@ -23,12 +23,22 @@ JOIN salles s ON s.id = a.salle_id
 class AutorisationIn(BaseModel):
     utilisateur_id: int
     salle_id: int
-    date_debut: datetime
-    date_fin: datetime
+    # Facultatives : sans dates, l'autorisation couvre l'année universitaire en cours
+    date_debut: datetime | None = None
+    date_fin: datetime | None = None
     statut: str = "active"
 
 
+def completer_dates(a: AutorisationIn) -> AutorisationIn:
+    """Dates absentes : du jour même jusqu'à la fin du semestre en cours."""
+    debut, fin = periode_autorisation()
+    a.date_debut = a.date_debut or debut
+    a.date_fin = a.date_fin or fin
+    return a
+
+
 def verifier(con, a: AutorisationIn):
+    completer_dates(a)
     if a.statut not in STATUTS:
         raise HTTPException(
             status_code=422,
@@ -77,6 +87,10 @@ def lister(utilisateur_id: int | None = None, salle_id: int | None = None):
     finally:
         con.close()
 
+@router.get("/periode-par-defaut")
+def periode_par_defaut():
+    debut, fin = periode_autorisation()
+    return {"libelle": libelle(), "date_debut": debut, "date_fin": fin}
 
 @router.get("/{auto_id}")
 def lire(auto_id: int):
@@ -90,7 +104,7 @@ def lire(auto_id: int):
 
 @router.post("", status_code=201)
 def creer(a: AutorisationIn):
-    """Donne à un utilisateur l'accès à une salle pour une période."""
+    """Donne à un utilisateur l'accès à une salle. Sans dates : toute l'année universitaire en cours."""
     con = get_connection()
     try:
         verifier(con, a)
@@ -158,9 +172,19 @@ def suspendre(auto_id: int):
 
 @router.patch("/{auto_id}/activer")
 def activer(auto_id: int):
-    """Réactive une autorisation suspendue."""
-    return changer_statut(auto_id, "active")
-
+    """Réactive une autorisation : valable à partir d'aujourd'hui jusqu'à la fin du semestre."""
+    debut, fin = periode_autorisation()
+    con = get_connection()
+    try:
+        lire_autorisation(con, auto_id)
+        con.execute(
+            "UPDATE autorisations SET statut = 'active', date_debut = ?, date_fin = ? WHERE id = ?",
+            (debut.strftime(FORMAT_DATE), fin.strftime(FORMAT_DATE), auto_id),
+        )
+        con.commit()
+        return lire_autorisation(con, auto_id)
+    finally:
+        con.close()
 
 @router.delete("/{auto_id}")
 def supprimer(auto_id: int):

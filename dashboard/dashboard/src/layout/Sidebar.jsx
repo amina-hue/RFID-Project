@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   LayoutGrid,
   FileText,
@@ -6,6 +6,7 @@ import {
   UserSquare2,
   DoorOpen,
   ShieldCheck,
+  KeyRound,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -14,9 +15,14 @@ const NAV_ITEMS = [
   { to: "/statistiques", label: "Statistiques", icon: BarChart3 },
   { to: "/utilisateurs", label: "Utilisateurs et badges", icon: UserSquare2 },
   { to: "/salles", label: "Salles et autorisations", icon: DoorOpen },
+  { to: "/comptes", label: "Comptes de connexion", icon: KeyRound },
 ];
-
+const NAV_PROF = [
+  { to: "/prof", label: "Journal", icon: FileText },
+];
 export default function Sidebar() {
+  const { pathname } = useLocation();
+  const items = pathname.startsWith("/prof") ? NAV_PROF : NAV_ITEMS;
   return (
     <aside className="sidebar">
       <div className="sidebar__brand">
@@ -30,7 +36,7 @@ export default function Sidebar() {
       </div>
 
       <nav className="sidebar__nav">
-        {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+        {items.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
             to={to}

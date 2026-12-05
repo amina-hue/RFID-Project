@@ -2,14 +2,10 @@
    Les couleurs viennent des variables de layout.css (--bg, --card, --border, --text, --muted, --accent...). */
 
 .jp {
-  min-height: 100vh;
-  padding: 28px 40px 56px;
-  background: var(--bg);
   color: var(--text);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 .jp-contenu { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-
 /* ---------- En-tête ---------- */
 .jp-entete { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .jp-entete h1 { margin: 0; font-size: 22px; font-weight: 700; }
@@ -108,12 +104,6 @@
 .jp-fenetre__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
 
 @media (max-width: 800px) {
-  .jp { padding: 20px 16px 40px; }
   .jp-horloge { display: none; }
 }
 
-/* ---------- Bandeau « données de démonstration » ---------- */
-.jp-demo {
-  padding: 8px 14px; border-radius: 9px; font-size: 12px;
-  color: #f59e0b; background: rgba(245, 158, 11, .1); border: 1px dashed rgba(245, 158, 11, .45);
-}
