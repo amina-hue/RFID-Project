@@ -54,10 +54,10 @@ export default function Sidebar() {
 
       <div className="sidebar__footer">
         <div className="sidebar__campus">
-          <div className="sidebar__campus-logo">U</div>
+          <div className="sidebar__campus-logo">UAM</div>
           <div>
-            <div className="sidebar__campus-name">Université Lumière</div>
-            <div className="sidebar__campus-sub">Campus Sciences</div>
+            <div className="sidebar__campus-name">Université Abderrahmane Mira</div>
+            <div className="sidebar__campus-sub">Faculté d’informatique</div>
           </div>
         </div>
         <div className="sidebar__version">Version 2.4.0</div>

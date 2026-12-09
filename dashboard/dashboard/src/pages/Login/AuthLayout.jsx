@@ -19,7 +19,7 @@ export default function AuthLayout({ children }) {
         <main className="auth__main">{children}</main>
 
         <footer className="auth__footer">
-          Université Lumière · Campus Sciences · Version 2.4.0
+          Université Abderrahmane Mira · Faculté d’informatique · Version 2.4.0
         </footer>
       </section>
 

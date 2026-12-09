@@ -1,0 +1,366 @@
+/* =====================================================================
+   UniAccess : thème moderne
+   À importer EN DERNIER dans main.jsx pour surcharger les styles existants.
+   Direction : fond bleu nuit profond, un dégradé bleu franc comme
+   signature (logo, menu actif, boutons), cartes plus arrondies.
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* ---------- Couleurs ---------- */
+:root,
+.app[data-theme="dark"] {
+  --bg: #060a1c;
+  --panel: #0a1128ee;
+  --card: #0f1833;
+  --thead: #0c1430;
+  --input-bg: #0d1630;
+
+  --border: #1f2c52;
+  --text: #f1f5ff;
+  --muted: #8a98bd;
+  --text-dim: #f1f5ffa6;
+
+  --accent: #3d93ff;
+  --accent-soft: #3d93ff22;
+  --blue-light: #86b9ff;
+
+  --ok: #2ee6a6;
+  --green-soft: #2ee6a61f;
+  --green-light: #5df0be;
+
+  --danger: #ff5c7a;
+  --red-light: #ff8aa0;
+
+  --purple-light: #b79bff;
+
+  --grad: linear-gradient(135deg, #3d93ff 0%, #1f62f0 100%);
+  --glow: 0 6px 22px rgba(36, 112, 255, 0.40);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --radius: 16px;
+}
+
+.app[data-theme="light"] {
+  --bg: #f3f6ff;
+  --panel: #ffffffee;
+  --card: #ffffff;
+  --thead: #f1f4fd;
+  --input-bg: #f6f8ff;
+
+  --border: #dbe3f5;
+  --text: #121a33;
+  --muted: #64739a;
+  --text-dim: #121a338c;
+
+  --accent: #2468f2;
+  --accent-soft: #2468f21c;
+
+  --ok: #12b886;
+  --green-soft: #12b8861a;
+  --danger: #e8445f;
+
+  --shadow-card: 0 8px 24px rgba(40, 60, 120, 0.1);
+}
+
+/* ---------- Base ---------- */
+.app {
+  font-family: "Plus Jakarta Sans", Inter, "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(900px 480px at 88% -8%, rgba(36, 112, 255, 0.20), transparent 60%),
+    radial-gradient(700px 420px at 4% 0%, rgba(61, 147, 255, 0.14), transparent 60%),
+    var(--bg);
+}
+.app[data-theme="light"] {
+  background:
+    radial-gradient(900px 480px at 88% -8%, rgba(36, 112, 255, 0.10), transparent 60%),
+    radial-gradient(700px 420px at 4% 0%, rgba(61, 147, 255, 0.08), transparent 60%),
+    var(--bg);
+}
+button, input, select { font-family: inherit; }
+
+/* ---------- Barre latérale ---------- */
+.sidebar {
+  backdrop-filter: blur(14px);
+  padding: 22px 14px;
+}
+.sidebar__logo {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--grad);
+  box-shadow: var(--glow);
+}
+.sidebar__name { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.sidebar__tag { color: var(--blue-light); }
+
+.sidebar__link {
+  padding: 11px 13px; border-radius: 12px;
+  font-size: 13px; font-weight: 500;
+}
+.sidebar__link:hover { background: var(--accent-soft); }
+.sidebar__link.is-active {
+  color: #fff;
+  font-weight: 600;
+  background: var(--grad);
+  border-color: transparent;
+  box-shadow: var(--glow);
+}
+.app[data-theme="light"] .sidebar__link.is-active { color: #fff; }
+
+.sidebar__footer {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+.sidebar__campus-logo {
+  width: 34px; height: 34px; flex: none; border-radius: 10px;
+  background: var(--grad); color: #fff;
+  font-size: 10px; letter-spacing: 0.02em;
+}
+.sidebar__campus-name { font-size: 12px; line-height: 1.25; }
+.sidebar__campus-sub { color: var(--blue-light); margin-top: 2px; }
+.sidebar__version { margin-top: 10px; }
+.app--reduite .sidebar__footer { padding: 8px 4px; background: none; border-color: transparent; }
+
+/* ---------- Barre du haut ---------- */
+.topbar {
+  backdrop-filter: blur(14px);
+  padding: 14px 28px;
+}
+.topbar__titles h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.topbar__dot { background: var(--green-soft); }
+.topbar__dot::after { box-shadow: 0 0 10px var(--ok); }
+.topbar__theme,
+.topbar__nav {
+  border-radius: 12px;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.topbar__theme:hover,
+.topbar__nav:hover { border-color: var(--accent); background: var(--accent-soft); }
+.topbar__time { font-size: 17px; font-weight: 800; }
+
+/* ---------- Cartes ---------- */
+.panel,
+.stat,
+.room,
+.recent,
+.journal,
+.jp-presence,
+.jp-tableau {
+  border-radius: var(--radius);
+  border-color: var(--border);
+  box-shadow: var(--shadow-card);
+}
+.stat__icon, .room__icon { border-radius: 14px; }
+.stat__value { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+.room__name { font-weight: 700; letter-spacing: -0.01em; }
+.room__fill,
+.heat__cell { background: var(--grad); }
+.area__fill { fill: var(--accent-soft); }
+
+/* ---------- Tableaux ---------- */
+.journal__table th { letter-spacing: 0.06em; }
+.journal__table tbody tr { transition: background .12s; }
+.journal__table tbody tr:hover { background: var(--accent-soft); }
+.jp-tableau tbody tr:hover { background: var(--accent-soft); }
+
+/* ---------- Boutons et champs (journal prof) ---------- */
+.jp-btn { border-radius: 12px; font-weight: 600; }
+.jp-btn--plein {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--glow);
+}
+.jp-btn--plein:hover { filter: brightness(1.08); }
+.jp-btn--plein:disabled { filter: none; box-shadow: none; opacity: 0.5; }
+.jp-btn--contour { border-color: var(--accent); color: var(--blue-light); }
+.jp-btn--contour:hover { background: var(--accent-soft); }
+.jp-badge { border-radius: 999px; font-weight: 600; }
+.jp-filtres select,
+.jp-filtres input,
+.jp-fenetre select,
+.jp-fenetre input { border-radius: 12px; }
+.jp-fenetre { border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
+
+/* ---------- Page de connexion ---------- */
+.auth__logo {
+  background: var(--grad);
+  box-shadow: var(--glow);
+}
+.auth__panel {
+  background:
+    radial-gradient(600px 400px at 85% 0%, rgba(255, 255, 255, 0.18), transparent 60%),
+    linear-gradient(150deg, #2f86ff 0%, #1f62f0 55%, #1749c4 100%);
+}
+.auth__tagline-title { font-weight: 800; letter-spacing: -0.02em; }
+
+/* ---------- Accessibilité ---------- */
+.app :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .journal__table tbody tr,
+  .topbar__theme,
+  .topbar__nav { transition: none; }
+}
+
+/* =====================================================================
+   Pages de gestion : Comptes, Utilisateurs et badges, Salles
+   ===================================================================== */
+
+/* Cartes et tableaux */
+.g-carte { border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.g-table th { background: var(--thead); padding: 14px 22px; letter-spacing: 0.06em; }
+.g-table td { padding: 14px 22px; }
+.g-table tbody tr { transition: background .12s; }
+.g-table tbody tr:hover { background: var(--accent-soft); }
+.g-pied { background: var(--thead); }
+.g-nom { font-weight: 700; }
+
+/* Barre de recherche */
+.g-recherche { height: 42px; border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+.g-recherche:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+/* Boutons */
+.g-primaire, .g-secondaire { height: 42px; border-radius: 12px; }
+.g-primaire {
+  background: var(--grad);
+  border-color: transparent;
+  box-shadow: var(--glow);
+}
+.g-primaire:hover:not(:disabled) { filter: brightness(1.08); }
+.g-primaire:disabled { box-shadow: none; }
+.g-secondaire:hover { border-color: var(--accent); background: var(--accent-soft); }
+.g-icone { border-radius: 10px; transition: border-color .15s, background .15s, color .15s; }
+.g-icone:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+/* Champs */
+.g-page input, .g-page select, .g-modal input, .g-modal select { height: 42px; border-radius: 12px; }
+.g-page input:focus, .g-page select:focus, .g-modal input:focus, .g-modal select:focus {
+  border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.g-recherche input:focus { box-shadow: none; }
+
+/* Pastilles : rôles et état */
+.g-puce {
+  padding: 4px 12px; border-radius: 999px; font-weight: 600;
+  background: var(--accent-soft); color: var(--blue-light);
+  border: 1px solid var(--accent-soft);
+}
+.app[data-theme="light"] .g-puce { color: var(--accent); }
+.g-etat { display: inline-block; padding: 4px 12px; border-radius: 999px; }
+.g-etat.ok { background: var(--green-soft); }
+.g-etat.ko { background: rgba(255, 92, 122, 0.14); }
+.g-etat.man { background: rgba(245, 158, 11, 0.14); }
+
+/* Avatars */
+.g-avatar { width: 36px; height: 36px; font-size: 11px; box-shadow: 0 0 0 2px var(--card); }
+
+/* Onglets, salles, interrupteurs */
+.g-onglets { border-radius: 12px; }
+.g-onglets button { border-radius: 9px; font-weight: 600; transition: color .15s; }
+.g-onglets button:hover:not(.is-on) { color: var(--text); }
+.g-onglets .is-on { background: var(--grad); box-shadow: var(--glow); }
+.g-salle { border-radius: var(--radius); box-shadow: var(--shadow-card); transition: border-color .15s, background .15s; }
+.g-salle:hover { border-color: var(--accent); }
+.g-salle.is-on { background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+.g-bascule input:checked + span { background: var(--grad); }
+
+/* Fiches */
+.g-pastille { border-radius: 12px; background: var(--grad); color: #fff; box-shadow: var(--glow); }
+.g-grille { border-radius: 14px; }
+.g-gros { font-weight: 800; letter-spacing: -0.02em; }
+
+/* Fenêtres */
+.g-voile { backdrop-filter: blur(4px); background: rgba(4, 8, 24, 0.6); }
+.g-modal { border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); padding: 26px; }
+.g-modal h2 { font-weight: 800; letter-spacing: -0.01em; }
+.g-secret { border-radius: 14px; }
+.g-aide, .g-alerte, .g-erreur { border-radius: 12px; }
+.g-scan { border-radius: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g-table tbody tr, .g-recherche, .g-icone, .g-onglets button, .g-salle { transition: none; }
+}
+
+/* ---------- Boutons sans classe dans les tableaux (Modifier / Supprimer) ---------- */
+.g-table td button:not([class]) {
+  height: 32px; padding: 0 14px; margin-left: 6px;
+  border-radius: 10px; font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.g-table td button:not([class]):hover {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+/* Le dernier bouton de la cellule (Supprimer) passe en rouge */
+.g-table td button:not([class]):last-child {
+  color: var(--danger); border-color: rgba(255, 92, 122, 0.4);
+}
+.g-table td button:not([class]):last-child:hover {
+  background: rgba(255, 92, 122, 0.14); border-color: var(--danger); color: var(--danger);
+}
+.g-table td:last-child { text-align: right; white-space: nowrap; }
+
+/* ---------- Boutons sans classe dans les cartes (ex. « Annuler » du formulaire) ---------- */
+.g-carte button:not([class]) {
+  height: 38px; padding: 0 16px;
+  border-radius: 12px; font: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.g-carte button:not([class]):hover {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+.app__main, .app__content { min-width: 0; }
+.g-carte, .jp-tableau { overflow-x: auto; }
+.g-barre { flex-wrap: wrap; }
+
+/* Tablette : le menu se réduit tout seul à ses icônes */
+@media (max-width: 960px) {
+  .app { grid-template-columns: 64px 1fr; }
+  .sidebar { padding: 20px 8px; }
+  .sidebar__brand > div:last-child,
+  .sidebar__link span,
+  .sidebar__campus > div:last-child,
+  .sidebar__version { display: none; }
+  .sidebar__brand,
+  .sidebar__campus { justify-content: center; padding-left: 0; padding-right: 0; }
+  .sidebar__link { justify-content: center; padding: 11px; }
+  .sidebar__footer { padding: 8px 4px; background: none; border-color: transparent; }
+
+  .app__content { padding: 20px 18px; }
+  .topbar { padding: 12px 18px; gap: 12px; }
+  .topbar__right { gap: 14px; }
+  .topbar__status-sub { display: none; }
+  .g-recherche { min-width: 0; flex: 1; }
+}
+
+/* Téléphone */
+@media (max-width: 640px) {
+  .app { grid-template-columns: 56px 1fr; }
+  .app__content { padding: 14px 12px; }
+  .topbar { padding: 10px 12px; }
+  .topbar__titles h1 { font-size: 16px; }
+  .topbar__titles p,
+  .topbar__status,
+  .topbar__date { display: none; }
+  .topbar__clock { padding-left: 12px; }
+  .topbar__time { font-size: 14px; }
+  .topbar__right { gap: 10px; }
+
+  .g-barre { flex-direction: column; align-items: stretch; }
+  .g-primaire { width: 100%; }
+  .g-table th, .g-table td { padding: 12px 14px; }
+  .g-onglets { max-width: 100%; overflow-x: auto; }
+  .g-grille { grid-template-columns: 1fr; }
+  .g-grille div:nth-child(even) { border-left: 0; }
+  .g-grille div:nth-child(n+2) { border-top: 1px solid var(--border); }
+  .g-modal { padding: 18px; }
+  .jp-filtres { flex-wrap: wrap; }
+}
