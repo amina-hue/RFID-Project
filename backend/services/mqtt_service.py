@@ -24,11 +24,17 @@ def on_connect(client, userdata, flags, reason_code, properties):
 
 def on_message(client, userdata, msg):
     debut = time.perf_counter()
+    salle = msg.topic.split("/")[1]
     try:
-        salle = msg.topic.split("/")[1]
         uid = json.loads(msg.payload)["uid"].strip().upper()
+        if not uid:
+            raise ValueError("uid vide")
     except Exception as e:
         print("Message illisible :", msg.payload, e)
+        client.publish(
+            f"access/{salle}/response",
+            json.dumps({"granted": False, "reason": "message_invalide", "nom": None}),
+        )
         return
     dernier_scan["uid"] = uid
     dernier_scan["salle"] = salle
